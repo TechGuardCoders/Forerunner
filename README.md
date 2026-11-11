@@ -50,3 +50,18 @@ python -m pytest tests/ -q   # 15 tests
 ```
 
 The suite encodes the hysteresis contract: single breaches never alert, sustained drift alerts exactly once per metric, recovery resets streaks, and a crashing alert callback can't kill the monitor loop. The baseline is built from the fleet's real Spinal trace.
+
+## Docker
+
+Multi-stage, multi-arch image (amd64 + arm64), runs as non-root.
+
+```bash
+# Build for your local arch
+docker build -t forerunner .
+
+# Build for both arches with buildx
+docker buildx build --platform linux/amd64,linux/arm64 -t forerunner .
+
+# Run
+docker run --rm forerunner 
+```
